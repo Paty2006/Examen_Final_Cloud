@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:firebase": "vite build --base=/",
     "preview": "vite preview",
     "typecheck": "node node_modules/typescript-native/bin/tsc",
     "lint": "eslint src",
