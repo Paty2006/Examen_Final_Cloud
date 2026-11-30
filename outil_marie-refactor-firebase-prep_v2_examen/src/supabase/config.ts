@@ -3,8 +3,8 @@
  * "Project URL" et la cle "publishable".
  */
 export const supabaseConfig = {
-  url:            "",
-  publishableKey: ""
+  url:            "https://imvcpsclbcmgjpnlfjop.supabase.co",
+  publishableKey: "sb_publishable_EC-wX_DoGtBNi0GbEeLK5Q_4kWdPPUe"
 };
 
 /** Nom du bucket qui contient les photos de profil (cree par supabase-storage.sql). */

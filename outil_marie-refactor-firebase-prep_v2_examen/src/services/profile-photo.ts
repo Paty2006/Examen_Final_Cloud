@@ -51,6 +51,21 @@ export async function uploadProfilePhoto(file: File): Promise<string> {
   const invalid = validatePhotoFile(file);
   if (invalid) throw new Error(invalid);
 
-  // Billet 31
-  throw new Error("Billet 31 : le televersement de la photo n'est pas branche.");
+  // Billet 31 - upsert : remplace la photo precedente au meme chemin "<uid>/avatar".
+  const storage = getSupabaseClient().storage.from(PROFILE_PHOTOS_BUCKET);
+  const chemin = cheminPhoto(uid);
+
+  const { error: uploadError } = await storage.upload(chemin, file, {
+    upsert: true,
+    contentType: file.type,
+    cacheControl: "0"
+  });
+  if (uploadError) throw new Error(`Televersement impossible : ${uploadError.message}`);
+
+  // Bucket prive : l'affichage passe par une URL signee et temporaire.
+  const { data, error: signError } = await storage.createSignedUrl(chemin, SIGNED_URL_TTL);
+  if (signError || !data?.signedUrl) {
+    throw new Error(`Photo televersee, mais l'URL d'affichage n'a pas pu etre creee : ${signError?.message ?? "reponse vide"}`);
+  }
+  return data.signedUrl;
 }
